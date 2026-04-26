@@ -2,10 +2,12 @@
 name: telegram-file-handler
 description: |
   Send local files to Telegram or download files forwarded by the user to the bot.
-  Use when: user wants to send a file/video/audio/photo to Telegram, or says "download this"
-  after forwarding a Telegram message to the bot.
-  Triggers: send to telegram, upload to telegram, forward video, download from telegram,
-  download this file, get this video, save telegram file.
+  Use when: user says "I need a file", "get me a file", "send me a file", "I need this file",
+  "download this file", "get this file", "save this file", wants to send a file/video/audio/photo
+  to Telegram, or says "download this" after forwarding a Telegram message to the bot.
+  Triggers: need a file, get a file, send a file, I need this file, send to telegram,
+  upload to telegram, forward video, download from telegram, download this file,
+  get this video, save telegram file, file needed, fetch file, retrieve file.
 license: MIT
 metadata:
   version: "1.0"
