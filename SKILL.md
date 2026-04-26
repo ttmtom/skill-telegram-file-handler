@@ -112,9 +112,7 @@ curl -s -X POST "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendPhoto" \
 
 The standard `api.telegram.org` caps uploads at **50 MB**. For larger files, run a Local Bot API Server which relays to Telegram's infrastructure without the size limit.
 
-> **Setup**: See the official guide → https://core.telegram.org/bots/api#using-a-local-bot-api-server
-
-Once the local server is running on `localhost:8081`, replace the base URL:
+The local server is running on `localhost:8081`, replace the base URL:
 
 ```bash
 FILE="/path/to/large-video.mp4"
