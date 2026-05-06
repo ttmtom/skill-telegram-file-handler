@@ -197,7 +197,23 @@ curl -L -o "$(basename "$FILE_PATH")" "https://api.telegram.org/file/bot$TOKEN/$
   && echo "Downloaded: $(basename "$FILE_PATH")"
 ```
 
-> **Bot API download limit**: Individual files downloaded via `api.telegram.org/file/...` are limited to **20 MB**. For larger files, configure the [Local Bot API Server](https://core.telegram.org/bots/api#using-a-local-bot-api-server) and replace the download base URL with `http://localhost:8081/file/bot$TOKEN/$FILE_PATH`.
+### > 20 MB — Local Bot API Server (No limitation)
+
+The standard `api.telegram.org` caps downloads at **20 MB**. For larger files, the local server is running on `localhost:8081`, replace the base URL:
+
+```bash
+TOKEN="$TELEGRAM_BOT_TOKEN"
+LOCAL_API="http://localhost:8081"
+
+FILE_ID=$(curl -s "$LOCAL_API/bot$TOKEN/getUpdates" \
+  | jq -r '.result | last | (.message.video.file_id // .message.document.file_id // .message.audio.file_id // .message.photo[-1].file_id)')
+FILE_PATH=$(curl -s "$LOCAL_API/bot$TOKEN/getFile?file_id=$FILE_ID" \
+  | jq -r '.result.file_path')
+curl -L -o "$(basename "$FILE_PATH")" "$LOCAL_API/file/bot$TOKEN/$FILE_PATH" \
+  && echo "Downloaded: $(basename "$FILE_PATH")"
+```
+
+Use the same swap (`LOCAL_API` instead of `https://api.telegram.org`) for Steps 1–3 above.
 
 ---
 
